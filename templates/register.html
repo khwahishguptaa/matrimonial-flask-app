@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Register- Punjab Matrimony</title>
+</head>
+<body style="background: #f4f4f4; font-family: Arial, Helvetica, sans-serif;">
+    <div style="width: 450px; margin: 30px auto; background: white;padding: 25px; border-radius: 10px;  box-shadow: 0 0 10px gray ;">
+     <h2 style="text-align: center; color: blue;"> Create Your Profile</h2>
+
+     <form method="POST" enctype="multipart/form-data">
+
+        {{ form.hidden_tag() }}
+
+        <div style="margin-bottom: 15px;">
+            {{ form.full_name.label }}<br>
+            {{ form.full_name(style="width:100%; padding:8px;") }}
+                {% for error in form.full_name.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+        </div>
+            <div style="margin-bottom:15px;">
+                {{ form.age.label }}
+                <br>
+                {{ form.age(style="width:100%; padding:8px;") }}
+                {% for error in form.age.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Gender -->
+            <div style="margin-bottom:15px;">
+                {{ form.gender.label }}
+                <br>
+                {{ form.gender(style="width:100%; padding:8px;") }}
+                {% for error in form.gender.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Religion -->
+            <div style="margin-bottom:15px;">
+                {{ form.religion.label }}
+                <br>
+                {{ form.religion(style="width:100%; padding:8px;") }}
+                {% for error in form.religion.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- City -->
+            <div style="margin-bottom:15px;">
+                {{ form.city.label }}
+                <br>
+                {{ form.city(style="width:100%; padding:8px;") }}
+                {% for error in form.city.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Education -->
+            <div style="margin-bottom:15px;">
+                {{ form.education.label }}
+                <br>
+                {{ form.education(style="width:100%; padding:8px;") }}
+                {% for error in form.education.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Occupation -->
+            <div style="margin-bottom:15px;">
+                {{ form.occupation.label }}
+                <br>
+                {{ form.occupation(style="width:100%; padding:8px;") }}
+                {% for error in form.occupation.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Annual Income -->
+            <div style="margin-bottom:15px;">
+                {{ form.annual_income.label }}
+                <br>
+                {{ form.annual_income(style="width:100%; padding:8px;") }}
+                {% for error in form.annual_income.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Height -->
+            <div style="margin-bottom:15px;">
+                {{ form.height.label }}
+                <br>
+                {{ form.height(style="width:100%; padding:8px;") }}
+                {% for error in form.height.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Marital Status -->
+            <div style="margin-bottom:15px;">
+                {{ form.marital_status.label }}
+                <br>
+                {{ form.marital_status(style="width:100%; padding:8px;") }}
+                {% for error in form.marital_status.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Hobbies -->
+            <div style="margin-bottom:15px;">
+                {{ form.hobbies.label }}
+                <br>
+                {{ form.hobbies(style="width:100%; height:100px; padding:8px;") }}
+                <small>Press ctrl to select multiple hobbies.</small>
+                {% for error in form.hobbies.errors %}
+                    <br><span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- About Me -->
+            <div style="margin-bottom:15px;">
+                {{ form.about_me.label }}
+                <br>
+                {{ form.about_me(style="width:100%; height:80px; padding:8px;") }}
+                {% for error in form.about_me.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Email -->
+            <div style="margin-bottom:15px;">
+                {{ form.email.label }}
+                <br>
+                {{ form.email(style="width:100%; padding:8px;") }}
+                {% for error in form.email.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Password -->
+            <div style="margin-bottom:15px;">
+                {{ form.password.label }}
+                <br>
+                {{ form.password(style="width:100%; padding:8px;") }}
+                {% for error in form.password.errors %}
+                    <span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Photo -->
+            <div style="margin-bottom:20px;">
+                {{ form.photo.label }}
+                <br>
+                {{ form.photo() }}
+                {% for error in form.photo.errors %}
+                    <br><span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Submit -->
+            <div>
+                {{ form.submit(style="width:100%; padding:10px; background:blue; color:white; border:none; border-radius:5px; font-size:16px;") }}
+            </div>
+     </form>
+    </div>
+    
+</body>
+</html>

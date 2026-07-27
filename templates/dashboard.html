@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - PunjabMatrimony</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 30px;">
+
+    
+    <div style="background: white; padding: 20px 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h2 style="margin: 0; color: #0d6efd;">Welcome, {{ current_user_name if current_user_name else 'User' }}! 👋</h2>
+            <p style="margin: 5px 0 0 0; color: #6c757d; font-size: 14px;">Here are potential matches around your area</p>
+        </div>
+        <a href="{{ url_for('register') }}" style="text-decoration: none; color: #dc3545; font-weight: bold; font-size: 14px;">+ Register / Edit Profile</a>
+    </div>
+
+    <!-- PROFILES GRID (CARDS) -->
+    <div style="display: flex; flex-wrap: wrap; gap: 25px; justify-content: center;">
+        
+        {% for profile in matches %}
+        <!-- PROFILE CARD -->
+        <div style="background: white; width: 260px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; text-align: center; transition: transform 0.2s;">
+            
+            <!-- Profile Photo -->
+            <img src="{{ profile.photo if profile.photo else 'https://claritycareconsulting.co.uk/wp-content/uploads/2023/05/Blank-Profile-Picture.jpg' }}" alt="{{ profile.full_name }}" style="width: 100%; height: 220px; object-fit: cover;">
+
+            <div style="padding: 15px;">
+                <!-- Name & Age -->
+                <h3 style="margin: 0 0 5px 0; color: #212529;">{{ profile.full_name }}, {{ profile.age }}</h3>
+                <p style="margin: 0 0 15px 0; color: #6c757d; font-size: 14px;">📍 {{ profile.city }}</p>
+
+                <!-- View Profile Button -->
+                <a href="{{ url_for('view_profile', user_id=profile.id) }}" style="text-decoration: none;">
+                    <button style="background-color: #0d6efd; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; width: 100%; font-weight: bold;">
+                        View Profile 👤
+                    </button>
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; color: #6c757d; padding: 40px;">
+            <h3>NO Profile Found!</h3>
+            
+        </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
